@@ -1,7 +1,7 @@
 export const createErrorCardConfig = (entity) => {
   return {
     "type": "custom:mushroom-template-card",
-    "secondary": "Control de piscina no disponible",
+    "secondary": "Main entity is unavailable",
     "icon": "mdi:pool",
     "features_position": "bottom",
     entity,

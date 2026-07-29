@@ -1,29 +1,63 @@
+import { getInnerInputNumberCardEditorSchema } from "./editor-utils/inner-input-number-card-editor-schema.js";
+
 export const configSchema = [
   {
-    name: "title",
-    label: "Título de la Tarjeta",
-    selector: { text: {} } // Selector de texto plano nativo de HA
-  },
-  {
     name: "entity",
-    label: "Entidad Principal",
+    label: "Main Entity",
     required: true,
-    selector: { entity: {} } // Desplegable inteligente con autocompletado de entidades
-  },
-  {
-    name: "mostrar_icono",
-    label: "Mostrar icono de la entidad",
-    default: true,
-    selector: { boolean: {} } // Switch / Interruptor ON/OFF
+    selector: { entity: {} }
   },
   {
     name: "input_number_entity",
-    label: "Entidad input_number",
-    selector: { entity: { domain: "input_number" } } // Selecciona solo entidades input_number
+    label: "Input Number Entity",
+    selector: { entity: { domain: "input_number" } }
   },
   {
     name: "timer_entity",
-    label: "Entidad timer",
-    selector: { entity: { domain: "timer" } } // Selecciona solo entidades timer
+    label: "Timer Entity",
+    selector: { entity: { domain: "timer" } }
+  },
+  {
+    type: "expandable",
+    name: "input_number_card_options",
+    title: "Input Number Card Options",
+    flatten: false,
+    schema: getInnerInputNumberCardEditorSchema()
+  },
+  {
+    type: "expandable",
+    name: "timer_Bar_card_options",
+    title: "Timer Bar Card Options",
+    schema: [
+      {
+        name: "show_seconds",
+        label: "Show Seconds",
+        selector: { boolean: {} }
+      }
+    ]
+  },
+  {
+    type: "expandable",
+    name: "indeterminate_running_card_options",
+    title: "Indeterminate Running Card Options",
+    schema: [
+      {
+        name: "show_seconds",
+        label: "Show Seconds",
+        selector: { boolean: {} }
+      }
+    ]
+  },
+  {
+    type: "expandable",
+    name: "error_card_options",
+    title: "Error Card Options",
+    schema: [
+      {
+        name: "show_seconds",
+        label: "Show Seconds",
+        selector: { boolean: {} }
+      }
+    ]
   }
 ];

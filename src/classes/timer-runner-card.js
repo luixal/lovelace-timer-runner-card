@@ -92,18 +92,18 @@ export class TimerRunnerCard extends LitElement {
       case 'active':
         return createTimerBarCardConfig(this._config.timer_entity);
       case 'idle':
-        return createInputNumberCardConfig(this._config.input_number_entity);
+        return createInputNumberCardConfig(this._config.input_number_entity, this._config.input_number_card_options);
       case 'indeterminate':
         return createIndeterminateCardConfig(this._config.entity);
       case 'unavailable':
         return createErrorCardConfig(this._config.entity);
       default:
-        return createInputNumberCardConfig(this._config.input_number_entity);
+        return createInputNumberCardConfig(this._config.input_number_entity, this._config.input_number_card_options);
     }
     // if state is ACTIVE, return timer bar card config:
     if (this._state == 'active') return createTimerBarCardConfig(this._config.timer_entity);
     // otherwise return input number card config:
-    return createInputNumberCardConfig(this._config.input_number_entity);
+    return createInputNumberCardConfig(this._config.input_number_entity, this._config.input_number_card_options);
   }
 
 

@@ -4,8 +4,8 @@ export const createIndeterminateCardConfig = (entity) => {
     "icon": "mdi:pool",
     "features_position": "bottom",
     entity,
-    "primary": "Activo",
-    "secondary": "Dispositivo funcionando sin temporizador",
+    "primary": "Active",
+    "secondary": "Device running without timer",
     "color": "green",
     "icon_tap_action": {
       "action": "more-info"
